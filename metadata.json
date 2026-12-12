@@ -1,0 +1,6 @@
+{
+  "name": "Apex PDF Studio",
+  "description": "Offline-first native Android PDF reader, creation studio, manipulation toolkit, and local document management workstation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

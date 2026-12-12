@@ -1,11 +1,13 @@
-<div align="center">
+# Apex PDF Studio – Complete PDF & Document Workstation
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+An offline-first, privacy-focused native Android PDF workstation built with **Kotlin**, **Jetpack Compose**, **Material Design 3**, **Room SQLite**, **Android PdfRenderer/PdfDocument**, and **PDFBox-Android (Apache 2.0)**.
 
-  <h1>Built with AI Studio</h2>
+## Key Principles
+- **100% Offline Core Processing**: Zero `INTERNET` permission, zero ads, zero mandatory accounts.
+- **Non-Destructive by Design**: Every PDF manipulation writes to private staging, validates output integrity (`PdfOutputVerifier`), and preserves original files.
+- **Play-Policy Compliant**: Uses Storage Access Framework (SAF), Android Photo Picker, and `FileProvider` with zero broad storage permissions.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
-
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+## Documentation
+- [System Architecture](docs/ARCHITECTURE.md)
+- [Security Threat Model](docs/SECURITY_THREAT_MODEL.md)
+- [Implementation Checklist](docs/CHECKLIST.md)

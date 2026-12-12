@@ -1,0 +1,46 @@
+<resources>
+    <string name="app_name">Apex PDF Studio</string>
+    <string name="app_tagline">Offline-First PDF &amp; Document Workstation</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_documents">Documents</string>
+    <string name="nav_create">Create</string>
+    <string name="nav_tools">Tools</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Continue</string>
+    <string name="onboarding_finish">Enter Workstation</string>
+
+    <!-- Actions -->
+    <string name="action_open_pdf">Open PDF</string>
+    <string name="action_create_pdf">Create PDF</string>
+    <string name="action_images_to_pdf">Images to PDF</string>
+    <string name="action_merge_pdf">Merge PDFs</string>
+    <string name="action_split_pdf">Split PDF</string>
+    <string name="action_organize_pages">Organize Pages</string>
+    <string name="action_watermark">Watermark</string>
+    <string name="action_extract_text">Extract Text</string>
+    <string name="action_pdf_to_images">PDF to Images</string>
+    <string name="action_protect_pdf">Protect PDF</string>
+    <string name="action_unlock_pdf">Unlock PDF</string>
+    <string name="action_metadata">Metadata</string>
+    <string name="action_print">Print</string>
+    <string name="action_share">Share</string>
+    <string name="action_bookmark">Bookmark</string>
+    <string name="action_search_document">Search in PDF</string>
+    <string name="action_read_aloud">Read Aloud</string>
+
+    <!-- Accessibility -->
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_favorite">Toggle favorite</string>
+    <string name="cd_more_options">More options</string>
+    <string name="cd_pdf_page">Rendered PDF page</string>
+    <string name="cd_thumbnail">PDF page thumbnail</string>
+    <string name="cd_search">Search documents</string>
+    <string name="cd_add_folder">Create folder</string>
+    <string name="cd_toggle_view">Toggle list or grid view</string>
+</resources>

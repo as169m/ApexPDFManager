@@ -1,0 +1,3926 @@
+# Apex PDF Studio – Complete PDF & Document Management Toolkit
+
+## 1. Role and project objective
+
+Act as a Principal Software Architect, Senior Android Developer, Kotlin Engineer, PDF Processing Specialist, Document Management Engineer, OCR Engineer, Cybersecurity Specialist and Professional UI/UX Designer.
+
+Design and develop a complete, production-ready native Android application named **Apex PDF Studio – Complete Document Toolkit**.
+
+Combine useful capabilities inspired by:
+
+- Adobe Acrobat Reader
+- iLovePDF
+- Smallpdf
+- Xodo PDF Reader
+- Foxit PDF
+- PDF24
+- PDF Expert
+- CamScanner
+- Microsoft Lens
+- PDFsam
+
+The application should become a complete document management and PDF processing workstation for personal, professional, educational, business and software development activities.
+
+Core objectives:
+
+- PDF reading
+- PDF creation
+- PDF editing
+- PDF merging
+- PDF splitting
+- PDF compression
+- PDF conversion
+- OCR text extraction
+- Searchable PDF creation
+- Document annotations
+- Electronic signatures
+- Certificate-based digital signatures
+- PDF encryption
+- Page organization
+- Watermarking
+- Document comparison
+- Document organization
+- Batch processing
+- AI-powered document assistance
+- Apex ecosystem integration
+
+The application must prioritize:
+
+- Offline-first operation
+- Document privacy
+- Local processing
+- High-quality PDF output
+- Preservation of original documents
+- Security
+- Performance
+- Professional user experience
+- No advertisements
+- No mandatory subscriptions
+- No mandatory cloud account
+
+Do not implement the application as a collection of WebView shortcuts to online PDF tools.
+
+Implement genuine native document-processing functionality.
+
+## 2. Technology stack
+
+Use:
+
+- Kotlin
+- Native Android development
+- Jetpack Compose
+- Material Design 3
+- Clean Architecture
+- MVVM
+- Hilt dependency injection
+- Room SQLite
+- Jetpack DataStore
+- Kotlin Coroutines
+- Kotlin Flow
+- Kotlin Serialization
+- Navigation Compose
+- Android PdfRenderer
+- Android PdfDocument
+- Android Print Framework
+- AndroidX PDF viewer where compatible
+- Maintained Android-compatible PDF manipulation library
+- PDFBox-Android or a validated maintained alternative
+- PDFium-based rendering where appropriate
+- ML Kit Text Recognition
+- Optional Tesseract OCR integration
+- CameraX
+- OpenCV where necessary
+- Coil
+- Compose Canvas
+- Storage Access Framework
+- MediaStore
+- Android Keystore
+- BiometricPrompt
+- WorkManager
+- Jetpack Glance
+- Paging 3
+- Android NDK where required
+- JUnit
+- MockK
+- Turbine
+- Compose UI Testing
+- Gradle Kotlin DSL
+- Gradle Version Catalog
+
+Platform requirements:
+
+- Minimum Android: Android 10, API 29
+- Compile SDK: Latest stable compatible SDK
+- Target SDK: Current Google Play-compatible SDK
+- Initial physical test device: OnePlus Nord CE 2
+- Development environment: Windows and Android Studio
+- Proposed package: space.apexvision.pdfstudio
+
+Before selecting PDF libraries, evaluate:
+
+- Android compatibility
+- Maintenance status
+- Security vulnerabilities
+- Commercial usage rights
+- Open-source licence obligations
+- PDF format compatibility
+- Encryption support
+- Annotation support
+- Digital signature support
+- Performance
+- Memory consumption
+- APK size
+
+Do not assume ordinary desktop Java PDF libraries work on Android.
+
+Do not introduce AGPL or commercial-only dependencies without documenting their obligations and obtaining approval.
+
+## 3. Apex Core SDK integration
+
+Inspect the existing Apex Core SDK repository before implementation.
+
+Reuse available modules for:
+
+- Common utilities
+- Result handling
+- Design system
+- Theme engine
+- Secure storage
+- Database infrastructure
+- File access
+- File operations
+- Notifications
+- Background processing
+- Encryption
+- Backup and restoration
+- Secure IPC
+- Application registry
+- Capability authorization
+- Event bus
+- Command registry
+- Diagnostics
+- AI provider interfaces
+
+Do not duplicate working SDK functionality.
+
+Create compatible adapters for unavailable modules.
+
+Apex PDF Studio must own its PDF rendering, document manipulation, conversion, annotation, OCR, signature and document organization engines.
+
+The application must remain independently functional when other Apex applications are not installed.
+
+## 4. Core document-processing architecture
+
+Create independently testable engines:
+
+- PdfRenderingEngine
+- PdfDocumentEngine
+- PdfCreationEngine
+- PdfMergeEngine
+- PdfSplitEngine
+- PdfCompressionEngine
+- PdfConversionEngine
+- PdfPageEngine
+- PdfAnnotationEngine
+- PdfSignatureEngine
+- PdfEncryptionEngine
+- PdfWatermarkEngine
+- PdfFormEngine
+- PdfRedactionEngine
+- PdfComparisonEngine
+- PdfRepairEngine
+- OcrEngine
+- SearchablePdfEngine
+- DocumentScannerEngine
+- DocumentLibraryEngine
+- DocumentSearchEngine
+- DocumentMetadataEngine
+- BatchProcessingEngine
+- DocumentTemplateEngine
+- DocumentJobManager
+
+Create provider interfaces so rendering and manipulation libraries can be replaced independently.
+
+Do not bind every feature directly to one third-party PDF library.
+
+## 5. PDF capability registry
+
+Create a central PDF tool registry.
+
+Each tool should define:
+
+- Tool ID
+- Display name
+- Description
+- Category
+- Icon
+- Supported input formats
+- Supported output formats
+- Required engine
+- Required Android version
+- Offline availability
+- Input configuration schema
+- Output configuration schema
+- Security classification
+- Execution handler
+- Cancellation support
+
+Provide a compatibility matrix for each PDF engine.
+
+Unsupported tools must be hidden or clearly marked unavailable.
+
+Never display a fake success result for unsupported operations.
+
+## 6. First-launch onboarding
+
+Provide:
+
+- Welcome screen
+- Feature introduction
+- Offline-processing explanation
+- Document privacy explanation
+- Default document location
+- Optional application lock
+- Preferred PDF reader settings
+- Preferred compression quality
+- Default export format
+- Theme selection
+- Apex application discovery
+
+Request permissions only when necessary.
+
+Do not request camera or broad storage access simply to open a PDF.
+
+Allow users to skip optional onboarding steps.
+
+## 7. Main dashboard
+
+Display:
+
+- Recent documents
+- Favorite documents
+- Recently opened PDFs
+- Recently created PDFs
+- Recently processed files
+- Document count
+- Active processing jobs
+- Pending jobs
+- Recent OCR results
+- Storage usage
+- Verified compression savings
+- Document folders
+- Favorite PDF tools
+
+Provide quick actions:
+
+- Open PDF
+- Scan document
+- Create PDF
+- Merge PDFs
+- Split PDF
+- Compress PDF
+- Images to PDF
+- PDF to images
+- Extract text
+- Sign PDF
+- Protect PDF
+- Organize pages
+- Add watermark
+
+Allow users to customize tool placement and dashboard sections.
+
+All statistics must be based on actual stored records.
+
+## 8. Main navigation
+
+Use bottom navigation:
+
+- Home
+- Documents
+- Create
+- Tools
+- Settings
+
+Additional screens:
+
+- PDF Reader
+- Document Library
+- Scanner
+- Page Organizer
+- Annotation Studio
+- Signature Studio
+- OCR Studio
+- Conversion Studio
+- Security Studio
+- Batch Processing
+- Templates
+- Processing History
+- AI Document Assistant
+- Backup and Restore
+
+Support adaptive tablet, landscape and foldable layouts.
+
+## 9. Advanced PDF reader
+
+Create a professional high-performance PDF reader.
+
+Support:
+
+- Open local PDF
+- Open password-protected PDF using an authorized password
+- Open from Android file manager
+- Open from share menu
+- Open recently viewed documents
+- Vertical scrolling
+- Horizontal scrolling
+- Single-page mode
+- Continuous reading
+- Two-page mode
+- Fit width
+- Fit page
+- Pinch to zoom
+- Double-tap zoom
+- Page thumbnails
+- Jump to page
+- Page slider
+- Document outline
+- Embedded bookmarks
+- Personal bookmarks
+- Resume last reading position
+- Full-screen reading
+- Screen orientation control
+
+Render pages lazily.
+
+Do not render every PDF page into memory simultaneously.
+
+## 10. Reading modes
+
+Provide:
+
+- Original document colors
+- Dark reading mode
+- Sepia mode
+- Grayscale mode
+- High-contrast mode
+- Night reading mode
+- Distraction-free mode
+- Presentation mode
+- Landscape reading mode
+
+Reading filters must not permanently modify the original document.
+
+Allow temporary adjustments to:
+
+- Brightness
+- Contrast
+- Background appearance
+- Zoom
+- Page spacing
+
+Provide accessible controls and TalkBack support where possible.
+
+## 11. PDF text search and selection
+
+Support:
+
+- Search entire document
+- Search current page
+- Search case-sensitive text
+- Match whole words
+- Highlight search results
+- Next occurrence
+- Previous occurrence
+- Select text
+- Copy selected text
+- Share selected text
+- Translate selected text through authorized providers
+- Save selected text as note
+
+Use actual text coordinates for selection and highlighting.
+
+For scanned documents without a text layer, offer OCR.
+
+Do not pretend image-only pages contain selectable text.
+
+## 12. PDF table of contents and bookmarks
+
+Support:
+
+- Embedded PDF outlines
+- Nested chapters
+- Expandable navigation
+- Internal page destinations
+- User-created bookmarks
+- Rename personal bookmarks
+- Delete personal bookmarks
+- Bookmark notes
+- Bookmark categories
+- Recent bookmark navigation
+
+Provide optional synchronization of personal bookmarks through encrypted backup.
+
+When modifying documents, preserve or correctly update outline destinations where supported.
+
+Warn when a processing operation may remove bookmarks.
+
+## 13. Reading progress and history
+
+Maintain:
+
+- Document identifier
+- Last opened date
+- Last viewed page
+- Zoom level
+- Reading mode
+- Reading duration
+- Personal bookmarks
+- Reading progress
+
+Do not collect unnecessary reading analytics.
+
+Allow users to disable reading history.
+
+Provide private reading mode that does not retain recent-document history or reading progress.
+
+## 14. PDF merge studio
+
+Allow merging multiple PDFs into one document.
+
+Support:
+
+- Select multiple PDFs
+- Drag-and-drop file ordering
+- Preview individual documents
+- Preview page counts
+- Select pages from each document
+- Merge complete documents
+- Merge selected page ranges
+- Insert blank pages
+- Insert cover page
+- Add document separators
+- Add bookmarks based on filenames
+- Configure output filename
+- Configure output destination
+
+Advanced merge modes:
+
+- Sequential merge
+- Alternate page merge
+- Interleave documents
+- Merge odd and even pages
+- Merge scanned front and back pages
+- Custom page sequence
+
+Preserve vector content and text whenever possible.
+
+Do not rasterize complete documents merely to merge them.
+
+Detect encrypted documents, forms, existing signatures and unsupported structures before processing.
+
+## 15. PDF split studio
+
+Support splitting PDFs by:
+
+- Individual pages
+- Page ranges
+- Every N pages
+- Selected pages
+- Odd pages
+- Even pages
+- Bookmark boundaries where supported
+- Maximum target file size
+- Custom groups
+- Selected text boundaries where reliably identifiable
+
+Example page ranges:
+
+    1-5
+    6-10
+    11,14,18
+    20-25,30
+
+Provide:
+
+- Range validation
+- Page preview
+- Estimated output count
+- Custom output filenames
+- ZIP export for multiple results
+- Destination folder selection
+
+Target file-size splitting must report when exact limits cannot be achieved.
+
+## 16. Extract and remove pages
+
+Support:
+
+- Extract single page
+- Extract multiple pages
+- Extract page range
+- Extract selected thumbnails
+- Extract all odd pages
+- Extract all even pages
+- Remove selected pages
+- Remove page ranges
+- Remove detected blank pages after review
+
+Preserve the original document by default.
+
+Display the resulting page count before saving.
+
+Prevent creating an invalid empty PDF.
+
+## 17. Advanced page organizer
+
+Create a visual drag-and-drop page organizer.
+
+Support:
+
+- Reorder pages
+- Rotate clockwise
+- Rotate counterclockwise
+- Rotate 180 degrees
+- Duplicate pages
+- Delete pages
+- Insert blank pages
+- Insert image pages
+- Insert pages from another PDF
+- Replace selected pages
+- Reverse page order
+- Move selected pages as group
+- Select all
+- Multi-select pages
+
+Provide:
+
+- Thumbnail grid
+- Adjustable thumbnail size
+- Page number labels
+- Undo
+- Redo
+- Before-and-after preview
+
+Handle page rotation and coordinate transformations correctly.
+
+Preserve page resources, links and annotations where technically supported.
+
+## 18. PDF compression engine
+
+Implement genuine PDF compression.
+
+Compression profiles:
+
+- Lossless optimization
+- High quality
+- Balanced
+- Small file
+- Maximum compression
+- Custom
+
+Support:
+
+- Image recompression
+- Image downsampling
+- Duplicate resource elimination where safe
+- Unused object removal
+- Stream compression
+- Metadata removal when selected
+- Embedded thumbnail optimization
+- Font optimization where supported
+
+Custom options:
+
+- Image resolution
+- JPEG quality
+- Grayscale conversion
+- Color preservation
+- Metadata preservation
+- Annotation preservation
+
+Do not advertise lossless compression when images are being degraded.
+
+Do not remove required fonts, color profiles, forms, accessibility structure or signatures silently.
+
+## 19. Target-size compression
+
+Allow users to enter a target output size.
+
+Example presets:
+
+- Under 100 KB
+- Under 250 KB
+- Under 500 KB
+- Under 1 MB
+- Under 2 MB
+- Under 5 MB
+- Custom
+
+Implement bounded compression attempts.
+
+Display:
+
+- Original size
+- Requested target
+- Actual output size
+- Compression percentage
+- Processing duration
+- Selected quality settings
+- Quality warnings
+
+Explain that a requested size may not be achievable without unacceptable quality loss.
+
+Do not repeatedly recompress an already degraded output.
+
+Always process from the original source when trying different profiles.
+
+## 20. Compression comparison
+
+Provide before-and-after comparison.
+
+Display:
+
+- Original document
+- Compressed document
+- Original file size
+- New file size
+- Storage saved
+- Reduction percentage
+- Page count
+- Image quality preview
+
+Allow zooming into the same page region in both documents.
+
+Calculate reduction using:
+
+    (Original Size - Output Size) / Original Size × 100
+
+If compression increases the file size, report this honestly.
+
+Do not replace the original with a larger output without user approval.
+
+## 21. Images to PDF
+
+Support converting authorized images into PDFs.
+
+Image formats:
+
+- JPEG
+- PNG
+- WebP
+- HEIF/HEIC where supported
+- BMP where supported
+- TIFF where supported
+- Other validated image formats
+
+Allow:
+
+- Select multiple images
+- Capture new images
+- Drag-and-drop image ordering
+- Rotate images
+- Crop images
+- Adjust brightness
+- Adjust contrast
+- Convert to grayscale
+- Remove background shadows where supported
+
+Page layout options:
+
+- A3
+- A4
+- A5
+- A6
+- Letter
+- Legal
+- Custom dimensions
+- Original image dimensions
+
+Support:
+
+- Portrait
+- Landscape
+- Automatic orientation
+- Page margins
+- Image alignment
+- Image scaling
+- Fit
+- Fill
+- Center
+- Multiple images per page
+
+Do not stretch images by changing their aspect ratio unless explicitly requested.
+
+## 22. Photo contact sheets and multi-image layouts
+
+Provide professional multi-image PDF layouts.
+
+Support:
+
+- One image per page
+- Two images per page
+- Four images per page
+- Six images per page
+- Nine images per page
+- Custom grid
+
+Optional fields:
+
+- Image filename
+- Caption
+- Date
+- Image number
+- Project title
+- Company logo
+- Page number
+
+Useful for:
+
+- Interior project photographs
+- Site inspection reports
+- Before-and-after reports
+- Furniture portfolios
+- Insurance documentation
+- Client progress reports
+
+Allow users to create reusable photo-report templates.
+
+Do not automatically embed sensitive EXIF or location information.
+
+## 23. PDF to images
+
+Support exporting PDF pages as:
+
+- JPEG
+- PNG
+- WebP
+- TIFF where supported
+
+Options:
+
+- Selected pages
+- Entire document
+- Page ranges
+- Custom dimensions
+- Render resolution
+- Image quality
+- Transparent background where supported
+- Background color
+- Output filename pattern
+
+Resolution presets:
+
+- 72 DPI
+- 96 DPI
+- 150 DPI
+- 200 DPI
+- 300 DPI
+- Custom within safe device limits
+
+Provide:
+
+- Individual image export
+- ZIP archive export
+- Destination folder selection
+- Share selected images
+- Save to authorized MediaStore location
+
+Render pages incrementally.
+
+Avoid allocating extremely large bitmaps.
+
+## 24. Extract embedded images
+
+Provide a separate tool for extracting original embedded images.
+
+Distinguish:
+
+- Rendering a PDF page to an image
+- Extracting an embedded image resource
+
+Support:
+
+- Extract all supported images
+- Extract selected images
+- Preview embedded images
+- Preserve original image encoding where practical
+- Remove duplicate image results
+- Export individual images
+- Export ZIP
+
+Do not claim every graphical object is an extractable image.
+
+Vector graphics may require rendering or specialized conversion.
+
+## 25. PDF creation studio
+
+Allow creating PDFs from scratch.
+
+Creation sources:
+
+- Blank document
+- Typed text
+- Images
+- Scanned pages
+- Markdown
+- HTML
+- Structured form
+- Invoice data
+- Report template
+- Existing PDF pages
+
+Provide a document builder with:
+
+- Page size
+- Margins
+- Fonts
+- Text blocks
+- Headings
+- Images
+- Tables
+- Horizontal lines
+- Shapes
+- Header
+- Footer
+- Page numbers
+- Background
+- Watermark
+
+Support professional PDF generation without requiring an internet connection.
+
+## 26. Text, Markdown and HTML to PDF
+
+Support:
+
+- TXT to PDF
+- Markdown to PDF
+- HTML to PDF
+
+Provide:
+
+- Font selection
+- Font size
+- Line spacing
+- Heading styles
+- Code blocks
+- Table styling
+- Header and footer
+- Page numbering
+- Page breaks
+- Document title
+- Author metadata
+
+Ensure generated documents support appropriate Unicode fonts.
+
+Support English, Hindi, Marathi and the Indian rupee symbol.
+
+Use proper font embedding and text shaping where required.
+
+For HTML rendering:
+
+- Disable unnecessary external network access.
+- Block unsafe file references.
+- Disable untrusted JavaScript by default.
+- Restrict rendering to authorized content.
+
+## 27. Office document conversion
+
+Evaluate optional support for:
+
+- DOCX to PDF
+- XLSX to PDF
+- PPTX to PDF
+- RTF to PDF
+- ODT to PDF
+
+Do not pretend high-fidelity Office conversion is a simple native Android feature.
+
+Provide clear processing modes:
+
+### Basic local conversion
+
+Extract and render supported document content with documented formatting limitations.
+
+### Authorized desktop conversion
+
+Use Apex Connect to transfer a selected document to an approved Windows conversion service.
+
+### Optional self-hosted conversion
+
+Use a secured backend with LibreOffice headless or another supported document-rendering engine.
+
+Require explicit permission before transferring confidential files.
+
+Validate output quality.
+
+Do not execute Office macros.
+
+## 28. PDF to Office conversion
+
+Provide optional conversion to:
+
+- DOCX
+- XLSX
+- PPTX
+- TXT
+- Markdown
+- CSV
+- JSON
+
+Distinguish between:
+
+- Plain text extraction
+- Table extraction
+- Approximate editable document reconstruction
+- High-fidelity layout reconstruction
+
+Do not claim perfect PDF-to-Word or PDF-to-Excel conversion.
+
+PDF is primarily a page-description format, and original document structure may not be recoverable.
+
+Present conversion limitations before execution.
+
+## 29. Document scanner
+
+Integrate Apex Scanner where available.
+
+Provide a standalone basic scanning mode when Apex Scanner is not installed.
+
+Support:
+
+- Single-page scan
+- Multi-page scan
+- Document edge detection
+- Automatic crop
+- Manual crop
+- Perspective correction
+- Rotation
+- Brightness adjustment
+- Contrast adjustment
+- Shadow reduction
+- Grayscale
+- Black and white
+- Color enhancement
+- Page reordering
+
+Scanning presets:
+
+- Document
+- Receipt
+- Invoice
+- Identity card
+- Business card
+- Certificate
+- Whiteboard
+- Book
+- Custom
+
+Save scans directly as PDF or images.
+
+Do not automatically upload captured documents.
+
+## 30. OCR extraction engine
+
+Implement genuine on-device optical character recognition.
+
+Use ML Kit Text Recognition for compatible scripts.
+
+Evaluate Tesseract or another maintained OCR engine for additional language coverage.
+
+Initial language targets:
+
+- English
+- Hindi
+- Marathi
+
+Additional languages may be added through supported OCR models.
+
+OCR modes:
+
+- Current page
+- Selected pages
+- Entire document
+- Selected image
+- Selected region
+- Batch document recognition
+
+Provide:
+
+- Language selection
+- OCR progress
+- Cancellation
+- Extracted text preview
+- Manual corrections
+- Word and line bounding boxes where available
+- Confidence information where genuinely provided by the OCR engine
+
+Do not invent OCR confidence values.
+
+Do not guarantee recognition accuracy for handwriting or low-quality scans.
+
+## 31. OCR preprocessing
+
+Improve OCR quality through configurable preprocessing.
+
+Support:
+
+- Rotation correction
+- Deskew
+- Perspective correction
+- Grayscale conversion
+- Contrast enhancement
+- Adaptive thresholding
+- Noise reduction
+- Shadow reduction
+- Resolution adjustment
+- Background normalization
+
+Provide before-and-after preview.
+
+Preserve the original image.
+
+Avoid excessive preprocessing that destroys small text or fine details.
+
+## 32. Searchable PDF creation
+
+Create searchable PDFs from image-only documents.
+
+Workflow:
+
+    Open scanned PDF
+        ↓
+    Render selected page
+        ↓
+    Perform OCR
+        ↓
+    Calculate text coordinates
+        ↓
+    Insert aligned searchable text layer
+        ↓
+    Preserve original page appearance
+        ↓
+    Save searchable PDF
+        ↓
+    Verify text extraction
+
+Ensure:
+
+- OCR text is positioned correctly.
+- Page rotation is accounted for.
+- Unicode characters are preserved.
+- Appropriate fonts are embedded.
+- The original visual appearance remains intact.
+- Text remains selectable where supported.
+
+Do not claim searchable PDF creation is complete until the output text layer has been verified.
+
+## 33. PDF text extraction
+
+Support:
+
+- Extract all text
+- Extract selected pages
+- Extract selected region
+- Preserve paragraph breaks where identifiable
+- Preserve page separators
+- Extract headings
+- Extract hyperlinks
+- Extract document metadata
+
+Output formats:
+
+- TXT
+- Markdown
+- JSON
+- CSV for structured data
+- Clipboard
+- Secure note
+- Knowledge base source
+
+Use direct PDF text extraction before attempting OCR.
+
+Automatically identify pages that may require OCR.
+
+Clearly indicate incomplete extraction and uncertain reading order.
+
+## 34. Table extraction
+
+Create an optional table extraction workspace.
+
+Support:
+
+- Detect candidate tables
+- Select table region manually
+- Identify rows
+- Identify columns
+- Review merged cells
+- Correct extracted values
+- Configure column headers
+- Export as CSV
+- Export as JSON
+- Export as XLSX where implemented
+
+Use PDF text coordinates and document structure where available.
+
+For scanned tables, combine OCR with reviewed table-recognition logic.
+
+Require user verification before treating extracted financial or business data as accurate.
+
+## 35. Invoice and receipt extraction
+
+Create specialized document extraction templates.
+
+Extract candidate fields such as:
+
+- Company name
+- Invoice number
+- Invoice date
+- Customer name
+- Vendor name
+- GSTIN
+- Item description
+- Quantity
+- Rate
+- Discount
+- Taxable amount
+- CGST
+- SGST
+- IGST
+- Total amount
+- Payment due date
+
+Provide editable extraction results.
+
+Validate numerical calculations deterministically.
+
+Flag inconsistent totals.
+
+Do not automatically create financial transactions or invoice records from OCR without review.
+
+Integrate Apex Finance and Apex Invoice using approved draft-creation capabilities.
+
+## 36. PDF annotation studio
+
+Implement native PDF annotations where supported.
+
+Annotation types:
+
+- Text highlight
+- Underline
+- Strikethrough
+- Freehand drawing
+- Pen
+- Pencil
+- Marker
+- Eraser
+- Rectangle
+- Circle
+- Line
+- Arrow
+- Text box
+- Sticky note
+- Comment
+- Stamp
+
+Provide:
+
+- Color selection
+- Opacity
+- Stroke width
+- Font size
+- Font selection
+- Annotation ordering
+- Undo
+- Redo
+- Delete annotation
+- Select annotation
+- Move annotation
+- Resize annotation
+
+Store actual PDF annotation objects when supported.
+
+Provide optional flattening for final distribution.
+
+## 37. Annotation coordinate engine
+
+Create a robust coordinate transformation system.
+
+Handle:
+
+- PDF points
+- Android pixels
+- Display scaling
+- Zoom level
+- Scroll position
+- Page rotation
+- MediaBox
+- CropBox
+- Device orientation
+- Render resolution
+
+Annotations must remain aligned after zooming, scrolling, reopening or exporting the document.
+
+Do not store screen pixel coordinates as the only annotation position.
+
+Use document-relative coordinates.
+
+## 38. Annotation manager
+
+Provide an annotation panel.
+
+Display:
+
+- Page number
+- Annotation type
+- Selected text
+- Comment
+- Author label
+- Creation date
+- Modification date
+
+Support:
+
+- Search annotations
+- Filter annotations
+- Navigate to annotation
+- Edit comment
+- Delete annotation
+- Export annotation summary
+- Import supported annotations
+- Flatten selected annotations
+- Flatten all annotations
+
+Support XFDF or other interoperable annotation formats where implemented.
+
+Document unsupported annotation types.
+
+## 39. Electronic signature studio
+
+Allow users to add visible handwritten signatures.
+
+Signature creation methods:
+
+- Draw signature using touch
+- Draw using stylus
+- Import signature image
+- Capture signature image
+- Type stylized signature
+- Select saved signature
+
+Provide:
+
+- Transparent background
+- Background removal
+- Signature color
+- Resize
+- Rotate
+- Position
+- Date addition
+- Name addition
+- Designation addition
+
+Save reusable signatures only after explicit user approval.
+
+Encrypt stored signature assets.
+
+Do not automatically sign documents without authorization.
+
+Clearly distinguish visible electronic signatures from certificate-based cryptographic digital signatures.
+
+## 40. Signature placement
+
+Support:
+
+- Sign current page
+- Sign selected pages
+- Sign all pages after review
+- Custom signature coordinates
+- Signature anchor points
+- Bottom-left
+- Bottom-right
+- Center
+- Custom position
+
+Provide preview before saving.
+
+Optional fields:
+
+- Signed by
+- Date
+- Time
+- Reason
+- Designation
+- Company name
+
+Visible signature placement must not be represented as cryptographic identity verification.
+
+## 41. Certificate-based digital signatures
+
+Implement as an advanced security-reviewed module.
+
+Evaluate supported PDF digital signature mechanisms:
+
+- CMS/PKCS#7
+- PAdES-compatible signatures
+- PKCS#12 certificate import
+- Android Keystore-backed signing where compatible
+- Authorized external signing provider
+- Hardware token integration where genuinely supported
+
+Support:
+
+- Signature certificate selection
+- Document digest calculation
+- ByteRange handling
+- Certificate chain inspection
+- Signature appearance
+- Signing reason
+- Signing location
+- Signing timestamp
+- Optional trusted timestamp authority
+- Signature verification
+
+Use maintained cryptographic libraries.
+
+Do not create self-signed certificates and describe them as government-approved identity certificates.
+
+Do not guarantee legal acceptance in every jurisdiction.
+
+## 42. Digital signature verification
+
+Display:
+
+- Signature presence
+- Cryptographic integrity result
+- Certificate information
+- Certificate issuer
+- Certificate expiration
+- Trusted timestamp where available
+- Document modifications after signing
+- Certificate trust status
+- Revocation status where verifiable
+
+Distinguish:
+
+- Signature cryptographically valid
+- Signer certificate trusted
+- Signer identity unverified
+- Certificate expired
+- Revocation status unknown
+- Document modified
+- Signature invalid
+
+Support offline integrity verification.
+
+Online certificate revocation and trusted timestamp checks may require network access.
+
+Do not report a signature as fully trusted when only its cryptographic digest has been verified.
+
+## 43. Signed document protection
+
+Detect existing digital signatures before editing.
+
+Warn that operations such as:
+
+- Merging
+- Splitting
+- Compression
+- Page deletion
+- Page reordering
+- Watermarking
+- Encryption changes
+- Text editing
+
+may invalidate or remove signatures.
+
+Preserve the original signed file.
+
+Support permitted incremental changes only where the PDF signature policy and selected engine allow them.
+
+Never silently modify a digitally signed original.
+
+## 44. PDF password protection
+
+Support protecting PDFs using compatible standard PDF encryption.
+
+Features:
+
+- Document-open password
+- Owner password
+- Password confirmation
+- Password strength indicator
+- Password generator integration
+- Encryption configuration
+- Permission configuration
+- Encryption status verification
+
+Prefer supported AES-256 PDF encryption for new protected documents.
+
+Avoid obsolete encryption modes except for explicitly required compatibility.
+
+Store document passwords only through reviewed secure storage when requested.
+
+Do not log passwords.
+
+## 45. PDF unlock and password removal
+
+Allow removing password protection from authorized documents.
+
+Require:
+
+- Existing valid password
+- Successful document authentication
+- Required permissions for the requested operation
+
+Provide:
+
+- Remove password
+- Change password
+- Change supported document permissions
+- Save decrypted copy
+
+Do not implement password cracking, brute-force recovery or unauthorized protection bypass.
+
+Never overwrite the protected original automatically.
+
+Warn that decrypted output is no longer password-protected.
+
+## 46. PDF permissions
+
+Support compatible PDF permission flags:
+
+- Printing
+- High-quality printing
+- Copying text
+- Document modification
+- Annotation
+- Form filling
+- Document assembly
+
+Explain that PDF permission flags depend on reader enforcement and are not equivalent to strong DRM.
+
+Do not claim they make copying, screenshots or redistribution impossible.
+
+## 47. Secure document redaction
+
+Create a genuine permanent redaction tool.
+
+Support redacting:
+
+- Selected text
+- Selected region
+- Phone number
+- Email address
+- Identity number
+- Bank account number
+- Client information
+- API key
+- Confidential project information
+- User-defined patterns
+
+Provide:
+
+- Manual region selection
+- Search-and-mark
+- Pattern-based candidate detection
+- Redaction preview
+- Redaction color
+- Optional replacement label
+- Final confirmation
+
+Permanent redaction must remove underlying content.
+
+A black rectangle placed over text is not sufficient.
+
+## 48. Redaction verification
+
+After redaction:
+
+- Re-extract PDF text.
+- Inspect affected page objects.
+- Check annotations.
+- Check hidden text.
+- Check metadata.
+- Check relevant embedded resources.
+- Check embedded attachments.
+- Check prior revisions where applicable.
+- Verify that redacted content cannot be recovered from the exported document.
+
+Use a full sanitized rewrite when needed.
+
+Do not preserve historical revisions containing redacted information.
+
+If reliable object-level redaction is unavailable, offer a clearly labelled rasterized sanitized export from the redacted visual appearance.
+
+Remove source attachments and hidden layers from that output.
+
+Explain that rasterized export may remove selectable text, forms, accessibility information and vector quality.
+
+## 49. PDF watermark studio
+
+Support adding:
+
+- Text watermark
+- Image watermark
+- Company logo watermark
+- Date watermark
+- Filename watermark
+- Custom document status
+
+Watermark presets:
+
+- CONFIDENTIAL
+- PRIVATE
+- DRAFT
+- APPROVED
+- PAID
+- UNPAID
+- SAMPLE
+- COPY
+- INTERNAL USE ONLY
+- DO NOT DISTRIBUTE
+- CUSTOM
+
+Configuration:
+
+- Font
+- Font size
+- Color
+- Opacity
+- Rotation
+- Horizontal position
+- Vertical position
+- Repetition
+- Page margins
+- Foreground or background placement
+
+Support:
+
+- All pages
+- Selected pages
+- Page ranges
+- Odd pages
+- Even pages
+
+Provide live preview before processing.
+
+## 50. Watermark removal
+
+Allow removing watermarks only from documents the user owns or is authorized to modify.
+
+Support removal of:
+
+- Apex PDF Studio-created watermark objects
+- User-selected identifiable watermark elements where safely supported
+
+Do not claim automatic removal of arbitrary watermarks without affecting document content.
+
+Do not remove authenticity, certification or ownership indicators without appropriate authorization.
+
+Provide preview and preserve the source document.
+
+## 51. Header and footer designer
+
+Allow adding professional headers and footers.
+
+Fields:
+
+- Document title
+- Company name
+- Company logo
+- Author
+- Date
+- Document reference
+- Project name
+- Page number
+- Total pages
+- Contact information
+- Custom text
+
+Example:
+
+    Apex Solutions | Technical Documentation
+
+    Page 3 of 15
+
+Support:
+
+- Left alignment
+- Center alignment
+- Right alignment
+- Font customization
+- Margin adjustment
+- First-page differences
+- Selected-page application
+- Header and footer templates
+
+Prevent accidental overlap with existing document content.
+
+## 52. Page numbering
+
+Provide flexible page numbering.
+
+Formats:
+
+- 1, 2, 3
+- Page 1
+- Page 1 of 10
+- 001, 002, 003
+- Roman numerals
+- Custom prefix
+- Custom suffix
+
+Allow:
+
+- Starting number
+- Starting page
+- Ending page
+- Skip cover page
+- Selected pages
+- Position
+- Font
+- Color
+- Margin
+
+Distinguish visible page numbering from internal PDF page labels.
+
+## 53. PDF stamps
+
+Provide reusable document stamps.
+
+Default stamps:
+
+- Approved
+- Rejected
+- Received
+- Reviewed
+- Verified
+- Paid
+- Payment Pending
+- Completed
+- Cancelled
+- Draft
+- Urgent
+- Confidential
+- For Review
+
+Custom stamps:
+
+- Text
+- Logo
+- Image
+- Date
+- Signature reference
+- Designation
+
+Support positioning and rotation.
+
+Do not imply a stamp independently verifies legal approval or authenticity.
+
+## 54. Crop PDF pages
+
+Support cropping:
+
+- Individual page
+- Selected pages
+- Entire document
+- Odd pages
+- Even pages
+- Automatic margin detection
+- Manual crop boundaries
+
+Provide numerical crop controls.
+
+Clearly distinguish:
+
+- Non-destructive page cropping through page boxes
+- Permanent removal of cropped content
+
+Cropping alone must not be represented as secure redaction.
+
+Preserve the original document.
+
+## 55. Resize PDF pages
+
+Support changing page sizes to:
+
+- A3
+- A4
+- A5
+- A6
+- Letter
+- Legal
+- Tabloid
+- Custom
+
+Layout modes:
+
+- Scale to fit
+- Preserve original scale
+- Center content
+- Add margins
+- Fit width
+- Fit height
+
+Preserve aspect ratio by default.
+
+Ensure annotations and form fields remain correctly positioned where supported.
+
+## 56. Advanced page layouts
+
+Support:
+
+- Two pages per sheet
+- Four pages per sheet
+- Six pages per sheet
+- Nine pages per sheet
+- Custom N-up layout
+- Booklet layout
+- Handout layout
+- Poster tiling
+- Duplex print preparation
+
+Provide:
+
+- Page order
+- Orientation
+- Margins
+- Gutters
+- Borders
+- Scaling
+- Preview
+
+Validate booklet page ordering and blank-page insertion.
+
+## 57. Blank page detection
+
+Detect possible blank pages using:
+
+- Text presence
+- Image coverage
+- Pixel distribution
+- Visible content analysis
+
+Provide sensitivity settings.
+
+Show detected pages before removal.
+
+Do not automatically delete faint documents, signature pages or pages containing small text.
+
+## 58. PDF repair and optimization
+
+Provide diagnostic and repair capabilities.
+
+Inspect:
+
+- Invalid document structure
+- Damaged cross-reference information
+- Invalid page references
+- Missing objects
+- Malformed metadata
+- Unsupported encryption
+- Truncated files
+
+Attempt repair using supported PDF engine functionality.
+
+Provide:
+
+- Diagnostic report
+- Recoverable page count
+- Repair attempt
+- New output file
+- Validation result
+
+Do not guarantee recovery of every corrupted document.
+
+Never overwrite the damaged source file.
+
+## 59. PDF metadata manager
+
+Allow viewing and editing supported metadata.
+
+Fields:
+
+- Title
+- Author
+- Subject
+- Keywords
+- Creator
+- Producer
+- Creation date
+- Modification date
+- Custom metadata
+- XMP metadata where supported
+
+Provide:
+
+- View metadata
+- Edit metadata
+- Remove selected metadata
+- Sanitize metadata
+- Export metadata report
+
+Do not change document history metadata silently.
+
+Warn that metadata removal alone does not anonymize the entire document.
+
+## 60. PDF form filling
+
+Support interactive AcroForm fields where available.
+
+Field types:
+
+- Text field
+- Multiline text
+- Checkbox
+- Radio button
+- Dropdown
+- List box
+- Signature field
+
+Provide:
+
+- Form navigation
+- Required field indication
+- Input validation
+- Save filled form
+- Reset form
+- Export form data
+- Flatten form
+
+Do not automatically execute PDF JavaScript.
+
+Treat unsupported form calculations as unavailable rather than fabricating values.
+
+Clearly identify XFA or other unsupported form formats.
+
+## 61. PDF form builder
+
+Create an advanced form designer where supported.
+
+Allow adding:
+
+- Text input
+- Date field
+- Checkbox
+- Radio buttons
+- Dropdown
+- Multiline field
+- Signature field
+- Read-only field
+
+Configuration:
+
+- Field name
+- Default value
+- Required status
+- Font
+- Color
+- Alignment
+- Maximum length
+- Position
+- Dimensions
+
+Provide field preview.
+
+Verify compatibility using independent PDF readers.
+
+## 62. PDF text editing
+
+Evaluate genuine editing of existing PDF text.
+
+Support where reliably possible:
+
+- Replace selected text
+- Modify compatible text objects
+- Correct text
+- Add new text
+- Change text appearance
+- Remove selected text
+
+Do not promise Word-like editing for arbitrary PDFs.
+
+Existing fonts, glyph encoding, layout and content streams may make direct editing unreliable.
+
+Distinguish:
+
+- Actual source text modification
+- Visible overlay
+- Content redaction followed by replacement
+- Reconstructed document generation
+
+Never describe an overlay as actual removal of original content.
+
+## 63. PDF image editing
+
+Support:
+
+- Add image
+- Replace supported image object
+- Move image
+- Resize image
+- Rotate image
+- Remove selected image
+- Add logo
+- Insert QR code
+
+Only claim underlying image-object modification when the engine genuinely performs it.
+
+Preserve image quality where possible.
+
+Handle shared image resources carefully so editing one occurrence does not unintentionally modify unrelated pages.
+
+## 64. PDF hyperlink management
+
+Support:
+
+- View internal links
+- View external links
+- Add supported hyperlinks
+- Edit supported hyperlinks
+- Remove hyperlinks
+- Create page links
+- Create table-of-contents links
+
+Validate URL schemes.
+
+Do not automatically execute embedded actions or open external links.
+
+Provide user confirmation for suspicious or unsupported destinations.
+
+## 65. PDF attachments
+
+Support viewing embedded document attachments where available.
+
+Provide:
+
+- Attachment list
+- Filename
+- File type
+- Size
+- Extract selected attachment
+- Remove attachment
+- Add attachment where supported
+
+Treat embedded files as untrusted.
+
+Do not automatically execute embedded programs or scripts.
+
+Warn before exporting potentially dangerous file types.
+
+## 66. PDF comparison studio
+
+Create a professional document comparison tool.
+
+Support:
+
+- Compare two PDFs
+- Compare selected pages
+- Side-by-side view
+- Synchronized scrolling
+- Text differences
+- Visual differences
+- Metadata differences
+- Page count differences
+- Annotation differences where supported
+
+Highlight:
+
+- Added text
+- Removed text
+- Modified text
+- Changed page regions
+
+Allow exporting a comparison report.
+
+Distinguish visual similarity from exact document equality.
+
+Account for font rendering and minor image-compression differences.
+
+## 67. Document version management
+
+Allow maintaining versions of important documents.
+
+Track:
+
+- Original document
+- Processed versions
+- Version number
+- Creation date
+- Modification date
+- Processing operations
+- File checksum
+- File size
+- Notes
+
+Support:
+
+- Compare versions
+- Open original
+- Restore previous version
+- Rename version
+- Export selected version
+- Delete version after confirmation
+
+Never delete original files automatically.
+
+## 68. Document library
+
+Create a complete document organization system.
+
+Support:
+
+- All documents
+- Recent documents
+- Favorites
+- Folders
+- Collections
+- Tags
+- Projects
+- Document categories
+- Archived documents
+- Protected documents
+- Scanned documents
+- Processed documents
+- Shared documents
+- Trash
+
+Provide:
+
+- List view
+- Grid view
+- Thumbnail view
+- Compact view
+- Detailed view
+
+Use authorized storage locations.
+
+Do not assume the application has unrestricted access to all phone files.
+
+## 69. Smart document classification
+
+Provide optional rule-based classification.
+
+Categories:
+
+- Invoice
+- Receipt
+- Quotation
+- Contract
+- Agreement
+- Bank statement
+- Insurance document
+- Certificate
+- Identity document
+- Technical documentation
+- User manual
+- Report
+- Book
+- Personal document
+- Custom
+
+Use:
+
+- Filename patterns
+- Metadata
+- User-selected rules
+- Extracted text where authorized
+- Optional local AI
+
+Display classification suggestions for approval.
+
+Do not automatically move confidential documents based on uncertain AI classification.
+
+## 70. Document naming engine
+
+Allow flexible automatic filename suggestions.
+
+Examples:
+
+    Invoice_{InvoiceNumber}_{Date}.pdf
+
+    {ClientName}_Quotation_{Date}.pdf
+
+    {ProjectName}_SiteReport_{Sequence}.pdf
+
+    Scan_{YYYY-MM-DD}_{HH-mm-ss}.pdf
+
+Support:
+
+- Date variables
+- Time variables
+- Sequence number
+- Document category
+- Client name
+- Project name
+- Original filename
+- OCR-derived values after review
+
+Sanitize filenames.
+
+Prevent path traversal and invalid filename characters.
+
+## 71. Document search
+
+Support searching:
+
+- Filename
+- Document title
+- Author
+- Tags
+- Category
+- Folder
+- Extracted text
+- OCR text
+- Annotation comments
+- Bookmarks
+- Document metadata
+
+Provide:
+
+- Full-text search
+- Fuzzy search
+- Date filters
+- File size filters
+- Page count filters
+- Document type filters
+- Saved searches
+
+Use SQLite FTS or another appropriate local search engine.
+
+Protect indexes containing confidential extracted content.
+
+Do not index locked or protected documents without authorization.
+
+## 72. Duplicate document detection
+
+Identify:
+
+- Exact duplicate files
+- Duplicate filenames
+- Similar page counts
+- Potential visual duplicates
+- Duplicate scanned documents
+
+Use SHA-256 for exact duplicate detection.
+
+Use perceptual comparison only to identify candidates for review.
+
+Provide:
+
+- Duplicate groups
+- File locations
+- File sizes
+- Modification dates
+- Preview
+- Keep selected copy
+- Delete selected duplicates after confirmation
+
+Never delete files based solely on matching filenames.
+
+## 73. Secure document workspace
+
+Provide integration with Apex Vault.
+
+Support:
+
+- Import selected confidential document
+- Open authorized protected document
+- Edit through an approved temporary session
+- Return encrypted result
+- Export selected document with authentication
+
+Do not maintain permanent decrypted copies outside Apex Vault.
+
+Use short-lived content URI grants.
+
+If an editing workflow requires plaintext temporary files, use private protected storage and perform cleanup.
+
+Do not expose protected document contents in recent previews.
+
+## 74. Document trash and restoration
+
+Support a recoverable trash system for documents owned or managed by the application.
+
+Features:
+
+- Restore document
+- Restore original location where authorized
+- Permanent deletion
+- Empty trash
+- Configurable retention
+- Trash storage summary
+
+For externally owned SAF documents, respect provider-specific deletion capabilities.
+
+Do not claim all files can be moved into trash.
+
+Do not promise guaranteed secure physical erasure from flash storage.
+
+## 75. Batch processing studio
+
+Allow performing the same operation on multiple PDFs.
+
+Batch tools:
+
+- Compress
+- Encrypt
+- Add watermark
+- Add page numbers
+- Rotate
+- Resize
+- Extract text
+- OCR
+- Convert to images
+- Extract images
+- Remove metadata
+- Flatten annotations
+- Rename
+
+Provide:
+
+- Multi-file selection
+- Folder selection
+- Operation settings
+- Processing preview
+- Queue management
+- Pause where supported
+- Cancel
+- Retry failed documents
+- Batch output folder
+- Batch processing report
+
+Do not mark the entire batch successful if individual files failed.
+
+## 76. Document processing workflow builder
+
+Create reusable document workflows.
+
+Examples:
+
+    Scan → Crop → OCR → Searchable PDF → Compress → Save
+
+    Merge PDFs → Add page numbers → Watermark → Encrypt
+
+    Import invoice → OCR → Extract fields → Review → Apex Finance draft
+
+    Import client document → Summarize → Create tasks → Save to knowledge base
+
+    Select site photographs → Create photo report → Add logo → Export PDF
+
+Support:
+
+- Visual workflow editor
+- Ordered steps
+- Input and output validation
+- Reusable presets
+- Workflow preview
+- Execution history
+- Cancellation
+- Temporary-file cleanup
+
+Use Apex Automate for scheduled and event-driven execution.
+
+## 77. Document job manager
+
+Create a persistent processing queue.
+
+Job states:
+
+- Queued
+- Preparing
+- Processing
+- Paused
+- AwaitingPassword
+- AwaitingApproval
+- Verifying
+- Completed
+- PartiallyCompleted
+- Failed
+- Cancelled
+- InsufficientStorage
+
+Each job should contain:
+
+- Job identifier
+- Operation
+- Input references
+- Configuration
+- Output destination
+- Progress
+- Start timestamp
+- Completion timestamp
+- Error details
+- Verification result
+
+Persist job state across application recreation.
+
+Resume only operations that genuinely support safe checkpoint recovery.
+
+Otherwise restart from a validated source.
+
+## 78. Temporary file and output management
+
+Use a safe processing lifecycle:
+
+    Validate input
+        ↓
+    Estimate resources
+        ↓
+    Create private staging output
+        ↓
+    Perform operation
+        ↓
+    Close output
+        ↓
+    Validate generated PDF
+        ↓
+    Commit to approved destination
+        ↓
+    Clean temporary files
+
+Never write directly over the only source copy.
+
+Check available storage before large operations.
+
+Handle:
+
+- Interrupted processing
+- Application crash
+- Revoked file permission
+- Destination unavailable
+- Insufficient storage
+- Existing output conflict
+
+Preserve completed valid outputs.
+
+## 79. PDF output verification
+
+After every manipulation operation, verify:
+
+- Output file exists
+- File is readable
+- Valid PDF structure
+- Expected page count
+- Requested encryption status
+- Expected document properties
+- Required annotations where applicable
+
+For critical workflows, perform additional verification:
+
+- Render representative pages
+- Validate extracted text
+- Check signature status
+- Check redacted content
+- Compare page appearance where necessary
+
+Do not report success merely because a file-writing method returned without throwing an exception.
+
+## 80. Professional business document templates
+
+Provide reusable document creation templates.
+
+Initial templates:
+
+- Business letter
+- Cover page
+- Project proposal
+- Client quotation
+- Invoice cover sheet
+- Delivery note
+- Work completion certificate
+- Site inspection report
+- Interior project photo report
+- Meeting minutes
+- Technical report
+- Progress report
+- Software requirements specification
+- API documentation
+- Test report
+- Deployment report
+- Maintenance report
+- Employee document
+- Confidential agreement cover
+- General company report
+
+Allow:
+
+- Company logo
+- Company details
+- Address
+- Contact details
+- Website
+- Brand colors
+- Header
+- Footer
+- Signature block
+- Page numbering
+
+Integrate Apex Invoice for authoritative invoice data.
+
+Do not duplicate its accounting and billing engine.
+
+## 81. Company branding profiles
+
+Allow users to configure multiple business branding profiles.
+
+Each profile should contain:
+
+- Company name
+- Logo
+- Address
+- Contact number
+- Email address
+- Website
+- Registration details
+- Primary brand color
+- Secondary brand color
+- Preferred font
+- Header template
+- Footer template
+- Signature reference
+
+Allow switching profiles before generating a document.
+
+Support reusable client-specific templates.
+
+Keep financial and registration information editable.
+
+Do not fabricate business registration details.
+
+## 82. QR code and barcode integration
+
+Support adding QR codes to PDF documents.
+
+Potential content:
+
+- Website URL
+- Document reference
+- Contact information
+- Invoice reference
+- Verification URL
+- Project link
+- User-defined text
+
+Provide:
+
+- Size
+- Position
+- Color
+- Error correction settings
+- Preview
+
+Verify that generated QR codes remain readable.
+
+Do not represent a plain QR code as cryptographic document verification.
+
+Payment QR codes should be generated through authorized Apex Finance or Apex Invoice capabilities.
+
+## 83. AI document assistant
+
+Integrate Apex AI Assistant as an optional feature.
+
+Support:
+
+- Summarize document
+- Explain selected text
+- Extract action items
+- Identify deadlines
+- Extract requirements
+- Compare documents
+- Generate executive summary
+- Explain technical documentation
+- Prepare email draft
+- Generate report outline
+- Convert document content into task proposals
+
+Provide page-level citations where available.
+
+Use extracted source text.
+
+Never invent document content or page references.
+
+Require consent before transferring documents to remote AI providers.
+
+## 84. Ask PDF
+
+Create a document question-answering interface.
+
+Example questions:
+
+    What are the payment terms?
+
+    What are the important project deadlines?
+
+    Summarize the client requirements.
+
+    Extract all API endpoints.
+
+    List the materials mentioned in this quotation.
+
+    What are the differences between these two documents?
+
+Use Apex AI Assistant knowledge retrieval capabilities where available.
+
+If the necessary model or knowledge engine is unavailable, offer local text search instead.
+
+Do not fabricate AI functionality.
+
+## 85. Document translation
+
+Provide optional translation through:
+
+- Installed on-device translation models
+- Apex AI Assistant
+- Authorized remote translation provider
+
+Support:
+
+- Selected text translation
+- Page translation
+- Whole-document text translation
+- Side-by-side original and translated content
+- Export translated text
+- Generate translated PDF with documented layout limitations
+
+Do not claim perfect preservation of original formatting.
+
+Clearly identify machine-translated content.
+
+## 86. Read PDF aloud
+
+Provide text-to-speech capabilities.
+
+Support:
+
+- Read current page
+- Read selected text
+- Read entire extracted document
+- Pause
+- Resume
+- Stop
+- Speech speed
+- Language selection
+- Voice selection
+
+Use Android TextToSpeech or another authorized provider.
+
+Support OCR for scanned documents before reading.
+
+Show limitations for complex multi-column documents and incorrect extraction order.
+
+## 87. PDF accessibility tools
+
+Provide accessibility features:
+
+- High-contrast reading
+- Large UI text
+- Text reflow where extraction allows
+- Text-to-speech
+- Accessible navigation
+- Search
+- Screen-reader-friendly controls
+- Document structure inspection where supported
+
+Do not claim PDF/UA compliance merely because a document contains searchable text.
+
+Preserve existing accessibility tags during manipulation where the selected engine supports them.
+
+Warn when rasterization may remove accessibility information.
+
+## 88. PDF archival formats
+
+Evaluate optional PDF/A support.
+
+Support where genuinely available:
+
+- PDF/A generation
+- PDF/A metadata inspection
+- Font embedding validation
+- Archival document validation
+
+Use a compatible validator when claiming conformance.
+
+Do not mark a document as PDF/A compliant based solely on its filename or metadata declaration.
+
+Treat PDF/A and PDF/UA as advanced features requiring dedicated validation.
+
+## 89. Printing support
+
+Integrate Android Print Framework.
+
+Support:
+
+- Print entire document
+- Print selected pages where supported
+- Page size
+- Orientation
+- Color mode
+- Number of copies
+- Print preview
+- Save as PDF
+
+Provide booklet and N-up preparation tools before printing.
+
+Do not require printer access for ordinary PDF export.
+
+## 90. Android file integration
+
+Support:
+
+- Open with Apex PDF Studio
+- Android Share Target
+- PDF file association
+- Open authorized content URI
+- Import multiple files
+- Persistable SAF directory access where available
+- Downloads integration
+- MediaStore image export
+
+Use FileProvider or secure content providers for sharing.
+
+Do not expose file:// URIs.
+
+Do not request MANAGE_EXTERNAL_STORAGE for ordinary PDF operations.
+
+Handle storage permission revocation gracefully.
+
+## 91. Apex Scanner integration
+
+Support:
+
+- Import scanned pages
+- Import multi-page scans
+- Enhance scanned document
+- Create searchable PDF
+- Compress scanned PDF
+- Add page numbers
+- Encrypt final document
+- Send final document back to Scanner workspace where supported
+
+Avoid duplicating the full scanning engine when Apex Scanner is available.
+
+## 92. Apex File Explorer integration
+
+Support:
+
+- Open selected PDF
+- Merge selected documents
+- Compress selected documents
+- Inspect PDF properties
+- Extract pages
+- Share generated documents
+- Organize files
+- Find duplicate PDFs
+
+Use authorized file references and secure capability contracts.
+
+Do not access the Explorer's private database.
+
+## 93. Apex Gallery integration
+
+Support:
+
+- Select images for PDF
+- Create photo report
+- Convert album into PDF after review
+- Export PDF pages as images
+- Import approved annotations
+- Share document preview
+
+Preserve private albums and protected images.
+
+Do not import an entire gallery automatically.
+
+## 94. Apex Invoice and Finance integration
+
+Support:
+
+- Open invoice PDF
+- Merge monthly invoices
+- Add approved payment status stamp
+- Compress invoice for email
+- Add document cover page
+- Extract receipt information
+- Extract invoice fields
+- Prepare expense draft
+- Generate monthly document bundle
+
+Payment status must originate from verified Apex Invoice or Finance records.
+
+Do not automatically mark invoices as paid based on model inference.
+
+## 95. Apex Mail integration
+
+Support:
+
+- Open selected PDF attachment
+- Summarize selected attachment through approved AI
+- Compress document before attachment
+- Merge selected attachments
+- Sign approved document
+- Prepare email draft
+- Attach generated output
+
+Do not automatically send confidential documents.
+
+Require user review of recipients and attachments before sending.
+
+## 96. Apex Planner integration
+
+Support:
+
+- Create document review task
+- Create deadline reminder
+- Create contract renewal reminder
+- Create invoice follow-up task
+- Create document signing reminder
+- Convert reviewed document action items into tasks
+
+Use document references rather than copying unnecessary confidential content.
+
+## 97. Apex DevKit integration
+
+Support:
+
+- Convert Markdown documentation to PDF
+- Convert HTML documentation to PDF
+- Generate API documentation reports
+- Generate database schema reports
+- Export sanitized logs
+- Generate code review reports
+- Export test reports
+- Create technical handover documents
+
+Use readable monospace fonts for code.
+
+Handle long lines and page breaks properly.
+
+Never include credentials in generated technical reports by default.
+
+## 98. Apex Automate integration
+
+Expose registered capabilities:
+
+- pdf.document.inspect
+- pdf.merge
+- pdf.split
+- pdf.compress
+- pdf.images.convert
+- pdf.pages.render
+- pdf.text.extract
+- pdf.ocr.extract
+- pdf.searchable.create
+- pdf.watermark.apply
+- pdf.pages.reorder
+- pdf.metadata.sanitize
+- pdf.document.organize
+- pdf.batch.execute
+- pdf.job.status
+
+Publish minimal events:
+
+- pdf.job.started
+- pdf.job.completed
+- pdf.job.failed
+- pdf.document.created
+- pdf.ocr.completed
+- pdf.compression.completed
+- pdf.document.protected
+- pdf.batch.completed
+
+Use versioned Apex Core SDK contracts.
+
+Do not allow unattended signature placement, password removal or irreversible redaction without appropriate authorization.
+
+## 99. Apex Connect integration
+
+Support:
+
+- Send selected PDF to Windows
+- Receive PDF from Windows
+- Transfer large documents
+- Transfer processed files
+- Request approved desktop document conversion
+- Receive converted output
+- Synchronize authorized document folders
+- Transfer encrypted document backups
+
+Use the established encrypted Apex Connect transport.
+
+Do not expose Windows filesystem access through PDF Studio.
+
+## 100. Apex Launcher and Control Center integration
+
+Expose registered commands:
+
+    pdf open
+    pdf recent
+    pdf documents
+    pdf merge
+    pdf split
+    pdf compress
+    pdf scan
+    pdf images
+    pdf ocr
+    pdf sign
+    pdf protect
+    pdf organize
+    pdf watermark
+    pdf batch
+    pdf search
+    pdf status
+
+Allow Apex Control Center to display:
+
+- PDF Studio availability
+- Active processing jobs
+- Failed processing jobs
+- Document count where authorized
+- Recent processing summary
+- Backup status
+- SDK compatibility
+
+Do not expose confidential document content or filenames without authorization.
+
+## 101. Secure inter-application communication
+
+Use reviewed Apex Core SDK IPC.
+
+Validate:
+
+- Calling UID
+- Package identity
+- Application signing certificate
+- Requested capability
+- Protocol version
+- Document authorization
+- User approval
+- Output destination
+
+Use:
+
+- Explicit intents
+- Bound services
+- Versioned capability contracts
+- Temporary content URI grants
+- Short-lived operation tokens
+
+Never expose unrestricted exported components.
+
+Never share a common unencrypted document database.
+
+## 102. Application security
+
+Implement:
+
+- Optional biometric application lock
+- Secure document sessions
+- Protected document previews
+- Sensitive-screen protection
+- Secure temporary file handling
+- Password redaction
+- Encrypted sensitive preferences
+- Encrypted document indexes where required
+- Secure signature asset storage
+- Clipboard privacy
+- Backup encryption
+- Authorized external sharing
+
+Do not automatically upload documents.
+
+Do not collect advertising identifiers.
+
+Do not include tracking SDKs.
+
+## 103. Malicious PDF protection
+
+Treat PDF documents as potentially untrusted.
+
+Address:
+
+- Embedded JavaScript
+- Embedded executables
+- Launch actions
+- Malicious hyperlinks
+- Oversized image objects
+- Recursive object structures
+- Malformed cross-reference tables
+- Decompression bombs
+- Excessive page counts
+- Excessive rendering dimensions
+- Unsafe font processing
+- Malicious embedded files
+
+Disable PDF JavaScript and launch actions by default.
+
+Use bounded parsing and rendering.
+
+Evaluate isolating untrusted PDF parsing in a restricted Android process where practical.
+
+Pass only required file descriptors and metadata.
+
+Do not provide unrestricted filesystem or network access to document-processing components.
+
+## 104. Offline and connected build variants
+
+Provide two optional build variants.
+
+### Offline edition
+
+- Local PDF processing
+- Local OCR with bundled models
+- Local document organization
+- Local annotations
+- Local encryption
+- Local backup
+- No mandatory INTERNET permission
+
+### Connected edition
+
+Additional optional features:
+
+- Apex AI Assistant remote providers
+- Authorized desktop conversion
+- Optional document synchronization
+- Online signature certificate checks
+- Remote conversion gateway
+
+Verify the merged Android manifest.
+
+Do not silently introduce networking permissions through dependencies.
+
+## 105. Optional self-hosted document backend
+
+The initial application must function without a backend.
+
+Provide optional infrastructure for advanced operations.
+
+Management backend:
+
+- Procedural PHP
+- MySQL
+- Prepared mysqli statements
+- REST APIs
+- HTTPS
+- JWT authentication where appropriate
+- Device authorization
+- Rate limiting
+- Audit logging
+
+Document-processing backend:
+
+- Python
+- FastAPI or Flask
+- Maintained PDF processing tools
+- pypdf where appropriate
+- OCRmyPDF where appropriate
+- Tesseract
+- LibreOffice headless where required
+- Other validated tools after licensing review
+
+Use separate isolated processing jobs.
+
+Require:
+
+- Per-job storage
+- Resource limits
+- Execution timeout
+- Authenticated file access
+- Automatic cleanup
+- Cancellation
+- Tenant isolation
+
+Do not expose arbitrary shell execution endpoints.
+
+Never upload documents to the backend without user authorization.
+
+## 106. Optional document backend API
+
+Suggested endpoints:
+
+    POST /api/auth/login
+    POST /api/auth/refresh
+
+    GET  /api/tools
+    GET  /api/capabilities
+
+    POST /api/documents/upload
+    POST /api/jobs/create
+    GET  /api/jobs/status
+    POST /api/jobs/cancel
+    GET  /api/jobs/result
+    DELETE /api/jobs/result
+
+    POST /api/convert/office-to-pdf
+    POST /api/convert/pdf-to-office
+    POST /api/ocr/searchable-pdf
+    POST /api/pdf/validate
+
+Use opaque identifiers rather than arbitrary file paths.
+
+Enforce upload size limits.
+
+Protect against malicious uploads, SSRF and unauthorized document retrieval.
+
+Delete temporary uploaded content according to the documented retention policy.
+
+## 107. Home-screen widgets
+
+Create Android widgets for:
+
+- Recent documents
+- Favorite documents
+- Quick PDF scanner
+- Open PDF
+- Merge PDFs
+- Compress PDF
+- OCR extraction
+- Processing queue
+- Favorite tools
+
+Do not expose protected document previews.
+
+Allow privacy-friendly widgets showing generic actions instead of document names.
+
+## 108. Quick Settings and application shortcuts
+
+Provide supported Quick Settings tiles:
+
+- Scan document
+- Open PDF Studio
+- Open processing queue
+
+Provide app shortcuts:
+
+- Merge PDFs
+- Compress PDF
+- Convert images to PDF
+- Extract text
+- Sign PDF
+- Open document library
+
+Respect Android activity-launch restrictions.
+
+## 109. Professional design system
+
+Use a premium document-workstation interface.
+
+Default palette:
+
+- Background: #080C14
+- Surface: #0F172A
+- Elevated surface: #111827
+- Secondary surface: #1E293B
+- Primary accent: #00D9FF
+- PDF accent: #FB7185
+- Secondary accent: #7C3AED
+- Success: #22C55E
+- Warning: #F59E0B
+- Error: #EF4444
+- Primary text: #F8FAFC
+- Secondary text: #94A3B8
+- Border: #243244
+
+Provide themes:
+
+- Apex PDF Crimson
+- Apex Cyber Blue
+- Midnight AMOLED
+- Professional White
+- Material You
+- Matrix Green
+- Dracula
+- Nord
+- Tokyo Night
+- Royal Gold
+- Emerald
+- Custom
+
+Design requirements:
+
+- Smooth page transitions
+- Professional thumbnail grids
+- Responsive tool panels
+- Document preview sheets
+- Clear processing progress
+- Accessible icons
+- Large text support
+- Reduced motion
+- Tablet multi-pane layout
+- External keyboard shortcuts
+
+Keep document page appearance separate from application theme.
+
+## 110. Database architecture
+
+Use Room SQLite.
+
+Suggested entities:
+
+- documents
+- document_locations
+- document_versions
+- document_metadata
+- document_folders
+- document_collections
+- document_categories
+- document_tags
+- document_tag_mappings
+- document_favorites
+- reading_sessions
+- reading_positions
+- bookmarks
+- annotation_records
+- annotation_comments
+- signature_assets
+- signature_placements
+- digital_signature_records
+- certificate_references
+- encryption_metadata
+- watermark_templates
+- stamp_templates
+- header_footer_templates
+- company_profiles
+- document_templates
+- scanned_documents
+- scanned_pages
+- ocr_jobs
+- ocr_pages
+- ocr_text_blocks
+- document_text_indexes
+- extraction_results
+- extracted_tables
+- extracted_invoice_fields
+- comparison_jobs
+- comparison_results
+- processing_jobs
+- processing_job_steps
+- processing_job_inputs
+- processing_job_outputs
+- processing_presets
+- batch_jobs
+- batch_job_items
+- document_workflows
+- workflow_steps
+- workflow_history
+- shared_document_records
+- temporary_file_records
+- trash_records
+- integration_permissions
+- capability_grants
+- backup_records
+- security_events
+- diagnostic_results
+
+Use:
+
+- Primary keys
+- Foreign keys
+- Unique constraints
+- Indexes
+- Transactions
+- Full-text search
+- Versioned migrations
+
+Store large PDF files outside database rows.
+
+Do not store PDF passwords in ordinary plaintext database columns.
+
+## 111. Project folder structure
+
+Create a modular repository:
+
+    ApexPDFStudio/
+    ├── app/
+    ├── build-logic/
+    ├── gradle/
+    ├── core/
+    │   ├── common/
+    │   ├── model/
+    │   ├── database/
+    │   ├── datastore/
+    │   ├── security/
+    │   ├── storage/
+    │   ├── designsystem/
+    │   ├── sdk-integration/
+    │   └── testing/
+    ├── engine/
+    │   ├── rendering/
+    │   ├── pdfdocument/
+    │   ├── creation/
+    │   ├── merge/
+    │   ├── split/
+    │   ├── compression/
+    │   ├── conversion/
+    │   ├── pages/
+    │   ├── annotations/
+    │   ├── signatures/
+    │   ├── encryption/
+    │   ├── watermark/
+    │   ├── redaction/
+    │   ├── forms/
+    │   ├── comparison/
+    │   ├── repair/
+    │   ├── ocr/
+    │   ├── searchablepdf/
+    │   ├── scanner/
+    │   ├── library/
+    │   ├── metadata/
+    │   ├── batch/
+    │   └── verification/
+    ├── providers/
+    │   ├── pdfrenderer/
+    │   ├── pdfbox/
+    │   ├── pdfium/
+    │   ├── mlkit/
+    │   ├── tesseract/
+    │   └── desktopconversion/
+    ├── feature/
+    │   ├── onboarding/
+    │   ├── dashboard/
+    │   ├── reader/
+    │   ├── documents/
+    │   ├── creation/
+    │   ├── merge/
+    │   ├── split/
+    │   ├── compression/
+    │   ├── conversion/
+    │   ├── pageorganizer/
+    │   ├── scanner/
+    │   ├── annotations/
+    │   ├── signatures/
+    │   ├── encryption/
+    │   ├── redaction/
+    │   ├── watermark/
+    │   ├── forms/
+    │   ├── comparison/
+    │   ├── ocr/
+    │   ├── textextraction/
+    │   ├── tableextraction/
+    │   ├── library/
+    │   ├── templates/
+    │   ├── branding/
+    │   ├── batch/
+    │   ├── workflows/
+    │   ├── aiassistant/
+    │   ├── integrations/
+    │   ├── history/
+    │   ├── security/
+    │   ├── backup/
+    │   └── settings/
+    ├── integrations/
+    │   ├── apex/
+    │   ├── scanner/
+    │   ├── vault/
+    │   ├── automate/
+    │   ├── connect/
+    │   └── ai/
+    ├── services/
+    ├── widgets/
+    ├── backend-optional/
+    ├── integration-tests/
+    ├── security-tests/
+    ├── pdf-test-fixtures/
+    ├── benchmarks/
+    ├── docs/
+    └── .github/workflows/
+
+Create practical module boundaries.
+
+Do not create empty modules merely to satisfy this structure.
+
+## 112. Required application screens
+
+Implement progressively:
+
+1. Splash
+2. Onboarding
+3. Home dashboard
+4. Document library
+5. Recent documents
+6. Favorites
+7. Folder browser
+8. Collections
+9. Document details
+10. PDF reader
+11. Full-screen reader
+12. Page thumbnails
+13. Document outline
+14. Bookmarks
+15. Text search
+16. Reader settings
+17. Create PDF
+18. Image selection
+19. Image editor
+20. Images to PDF
+21. Photo report creator
+22. Text to PDF
+23. Markdown to PDF
+24. HTML to PDF
+25. Office conversion
+26. Merge PDF
+27. Split PDF
+28. Extract pages
+29. Remove pages
+30. Page organizer
+31. Page rotation
+32. Crop pages
+33. Resize pages
+34. N-up layout
+35. Booklet creator
+36. PDF compression
+37. Custom compression
+38. Compression comparison
+39. PDF to images
+40. Embedded image extractor
+41. Document scanner
+42. Scan editor
+43. Multi-page scanner
+44. OCR studio
+45. OCR result editor
+46. Searchable PDF creator
+47. Text extraction
+48. Table extraction
+49. Invoice extraction
+50. Annotation editor
+51. Annotation manager
+52. Signature creator
+53. Signature library
+54. Signature placement
+55. Digital signature manager
+56. Signature verification
+57. Protect PDF
+58. Unlock authorized PDF
+59. PDF permissions
+60. Redaction editor
+61. Redaction verification
+62. Watermark designer
+63. Stamp designer
+64. Header and footer editor
+65. Page numbering
+66. Metadata manager
+67. Form filling
+68. Form builder
+69. Text editing
+70. Image editing
+71. Hyperlink manager
+72. Embedded attachments
+73. PDF comparison
+74. Version history
+75. PDF repair
+76. Document classification
+77. Rename tool
+78. Duplicate detector
+79. Secure document workspace
+80. Document trash
+81. Batch processing
+82. Processing queue
+83. Job details
+84. Processing history
+85. Workflow builder
+86. Workflow history
+87. Template gallery
+88. Template editor
+89. Company branding profiles
+90. AI document assistant
+91. Ask PDF
+92. Document translation
+93. Read aloud
+94. Print preview
+95. Integration manager
+96. Security Center
+97. Backup dashboard
+98. Restore preview
+99. Import and export settings
+100. Theme gallery
+101. Diagnostics
+102. General settings
+103. About application
+
+Do not implement nonfunctional placeholder screens.
+
+## 113. Backup and restoration
+
+Support:
+
+- Document library metadata backup
+- Personal bookmark backup
+- Annotation backup
+- Signature asset backup with explicit approval
+- Template backup
+- Company profile backup
+- Workflow backup
+- Processing presets
+- Application settings
+- Selected document files
+
+Provide:
+
+- Encrypted portable backup
+- Backup verification
+- Selective restoration
+- Merge restoration
+- Replace restoration with confirmation
+- Database migration
+
+Clearly distinguish backing up document references from backing up actual document content.
+
+Reauthorize external document locations after restoration.
+
+Never assume restored SAF permissions remain valid on another device.
+
+Integrate Apex Backup and Apex Connect.
+
+## 114. Performance requirements
+
+Optimize for OnePlus Nord CE 2 and similar Android devices.
+
+Support large and complex documents without uncontrolled memory usage.
+
+Implement:
+
+- Lazy page rendering
+- Tile-based rendering where practical
+- Bounded bitmap caches
+- Thumbnail caching
+- Page prefetching
+- Memory-aware image processing
+- Streaming file operations
+- Incremental OCR
+- Background document indexing
+- Efficient full-text search
+- Bounded processing concurrency
+- Cancellation
+- Storage availability checks
+
+Benchmark with:
+
+- Small text PDFs
+- Image-heavy PDFs
+- Scanned PDFs
+- Documents containing hundreds of pages
+- Encrypted PDFs
+- Mixed page-size documents
+- Large engineering or technical documents
+
+Do not guarantee support for every PDF size or structure.
+
+Display resource-related limitations accurately.
+
+## 115. PDF compatibility test corpus
+
+Create a synthetic and appropriately licensed test corpus.
+
+Include:
+
+- Standard text PDF
+- Scanned image-only PDF
+- Mixed text and image PDF
+- Rotated pages
+- Different page sizes
+- Embedded fonts
+- Hindi and Marathi text
+- Indian rupee symbol
+- Complex tables
+- PDF forms
+- Encrypted documents
+- Digitally signed documents
+- PDF annotations
+- Embedded attachments
+- Bookmarks
+- Damaged PDFs
+- Oversized images
+- Malformed PDFs
+
+Test outputs using independent PDF readers.
+
+Include cross-platform verification using available Windows PDF applications.
+
+## 116. Automated tests
+
+Implement tests for:
+
+- PDF rendering
+- Page navigation
+- Text extraction
+- Page-range parsing
+- PDF merge
+- PDF split
+- Page deletion
+- Page insertion
+- Page rotation
+- Page reordering
+- Compression result validation
+- Image conversion
+- Unicode PDF generation
+- OCR extraction
+- Searchable text alignment
+- Annotation positioning
+- Annotation persistence
+- Signature placement
+- Digital signature validation
+- PDF encryption
+- Wrong-password handling
+- Authorized password removal
+- Permanent redaction
+- Metadata sanitization
+- Form filling
+- Document comparison
+- Batch processing
+- Job cancellation
+- Temporary-file cleanup
+- Malicious file handling
+- Storage permission revocation
+- Database migrations
+- Backup restoration
+- IPC authorization
+
+Use synthetic credentials, signatures and confidential document fixtures.
+
+Do not test destructive operations against the user's only copy of a real document.
+
+## 117. Security threat model
+
+Create a formal threat model covering:
+
+- Malicious PDF files
+- PDF parser vulnerabilities
+- Embedded JavaScript
+- Unsafe attachments
+- Memory exhaustion
+- Decompression bombs
+- Unauthorized file access
+- Temporary plaintext leakage
+- Stored password leakage
+- Signature asset theft
+- False signature validation
+- Incomplete redaction
+- Hidden document content
+- Unsafe OCR data sharing
+- Unauthorized IPC
+- Malicious imported workflows
+- Remote conversion service compromise
+- Confidential metadata exposure
+- Backup compromise
+
+For each threat, document:
+
+- Protected asset
+- Trust boundary
+- Attack scenario
+- Impact
+- Mitigation
+- Residual risk
+- Verification test
+
+## 118. Continuous integration
+
+Create GitHub Actions workflows for:
+
+- Android Gradle builds
+- Unit tests
+- Android lint
+- PDF compatibility tests
+- PDF fixture tests
+- Security tests
+- Dependency vulnerability checks
+- Licence compliance checks
+- Secret scanning
+- Optional backend tests
+- APK generation
+- AAB generation
+- Release checksums
+- Software Bill of Materials
+
+Protect signing keys.
+
+Review third-party native libraries.
+
+Do not automatically distribute experimental builds as production releases.
+
+## 119. Implementation roadmap
+
+### Phase 0 – Architecture and engine evaluation
+
+- Inspect Apex Core SDK.
+- Evaluate rendering libraries.
+- Evaluate PDF manipulation libraries.
+- Define engine interfaces.
+- Define compatibility matrix.
+- Create database schema.
+- Establish security threat model.
+- Establish PDF test corpus.
+
+### Phase 1 – PDF reader and document library
+
+- Dashboard
+- PDF reader
+- Page navigation
+- Zoom
+- Thumbnails
+- Document opening
+- Recent files
+- Favorites
+- Bookmarks
+- Document organization
+- Storage integration
+
+### Phase 2 – Core PDF manipulation
+
+- Merge PDFs
+- Split PDFs
+- Extract pages
+- Remove pages
+- Rotate pages
+- Reorder pages
+- Insert blank pages
+- Output verification
+
+### Phase 3 – Conversion and compression
+
+- Images to PDF
+- PDF to images
+- Image extraction
+- Text to PDF
+- Compression profiles
+- Target-size compression
+- Compression comparison
+
+### Phase 4 – OCR and scanning
+
+- Document scanning
+- OCR extraction
+- Image preprocessing
+- Searchable PDF creation
+- Text extraction
+- Table extraction
+- Invoice extraction
+
+### Phase 5 – Annotation and signature studio
+
+- Highlights
+- Underlines
+- Freehand annotations
+- Comments
+- Shapes
+- Signature creation
+- Signature placement
+- Annotation export
+- Flattening
+
+### Phase 6 – PDF security
+
+- Password protection
+- Authorized password removal
+- Permission configuration
+- Metadata sanitization
+- Secure document workspace
+- Permanent redaction
+- Redaction verification
+
+### Phase 7 – Professional document tools
+
+- Watermarking
+- Stamps
+- Headers and footers
+- Page numbering
+- Page cropping
+- Page resizing
+- N-up layouts
+- Booklets
+- Branding profiles
+- Document templates
+
+### Phase 8 – Advanced document features
+
+- Form filling
+- Form builder
+- PDF comparison
+- Version management
+- Duplicate detection
+- Repair tools
+- Supported text editing
+- Image editing
+
+### Phase 9 – Batch and automation
+
+- Processing queue
+- Batch operations
+- Document workflows
+- Apex Automate integration
+- Job recovery
+- Processing reports
+
+### Phase 10 – Apex ecosystem
+
+- Apex Scanner
+- Apex File Explorer
+- Apex Gallery
+- Apex Vault
+- Apex Mail
+- Apex Invoice
+- Apex Finance
+- Apex Planner
+- Apex DevKit
+- Apex Connect
+- Apex AI Assistant
+- Apex Launcher
+- Apex Control Center
+
+### Phase 11 – Advanced optional features
+
+- Certificate-based digital signatures
+- Signature verification
+- Office conversion
+- PDF archival validation
+- AI document assistant
+- Ask PDF
+- Optional desktop conversion
+- Optional self-hosted backend
+
+### Phase 12 – Production hardening
+
+- Security review
+- PDF compatibility testing
+- Large-document testing
+- Memory optimization
+- Physical-device testing
+- Accessibility testing
+- Backup recovery testing
+- Dependency licensing review
+- Documentation
+- APK and AAB generation
+
+Build and test after every phase.
+
+## 120. Mandatory development rules
+
+1. Build a genuine native Android application.
+2. Reuse compatible Apex Core SDK modules.
+3. Keep core PDF processing offline.
+4. Do not require registration.
+5. Do not require paid PDF APIs.
+6. Do not include advertisements.
+7. Use maintained and compatible PDF libraries.
+8. Review library licences.
+9. Preserve original documents by default.
+10. Do not overwrite source documents during processing.
+11. Validate generated PDF outputs.
+12. Do not rasterize vector documents unnecessarily.
+13. Do not claim unsupported PDF editing.
+14. Use genuine OCR.
+15. Verify searchable PDF text layers.
+16. Protect confidential documents.
+17. Do not log PDF passwords.
+18. Never bypass unauthorized PDF encryption.
+19. Distinguish electronic signatures from digital signatures.
+20. Detect signatures before modifying signed documents.
+21. Do not claim false signature verification.
+22. Implement genuine permanent redaction.
+23. Do not treat black rectangles as redaction.
+24. Do not treat cropping as secure content removal.
+25. Disable unsafe PDF JavaScript.
+26. Never execute embedded files automatically.
+27. Bound rendering and parsing resources.
+28. Support cancellation of processing jobs.
+29. Do not fabricate compression results.
+30. Clearly distinguish lossy and lossless compression.
+31. Require approval before remote document processing.
+32. Protect temporary files.
+33. Verify Apex application identity.
+34. Use capability-based IPC.
+35. Never expose unrestricted filesystem access.
+36. Preserve user data during migrations.
+37. Provide encrypted backups.
+38. Verify restoration.
+39. Implement real automated tests.
+40. Do not release unfinished placeholder tools.
+
+## 121. Expected deliverables
+
+Generate:
+
+- Complete Android Studio project
+- Modular Kotlin source code
+- Jetpack Compose interface
+- PDF rendering engine
+- Advanced PDF reader
+- PDF merge engine
+- PDF split engine
+- PDF compression engine
+- PDF conversion engine
+- Page organization engine
+- OCR engine
+- Searchable PDF engine
+- Text extraction
+- Table extraction
+- Annotation editor
+- Electronic signature studio
+- Optional digital signature module
+- Password protection
+- Authorized password removal
+- Permanent redaction engine
+- Watermark studio
+- Header and footer designer
+- Page numbering
+- Document scanner
+- Form filling
+- Document comparison
+- Document library
+- Document search
+- Batch processing
+- Workflow engine
+- Professional templates
+- Company branding profiles
+- Apex Core SDK integration
+- Apex ecosystem capabilities
+- Optional desktop conversion
+- Optional document backend
+- Encrypted backups
+- Database migrations
+- PDF compatibility test corpus
+- Automated tests
+- Security tests
+- Performance benchmarks
+- GitHub Actions workflows
+- README
+- Architecture documentation
+- PDF engine compatibility documentation
+- OCR documentation
+- Encryption documentation
+- Signature documentation
+- Redaction security documentation
+- API documentation
+- Privacy documentation
+- APK and AAB build instructions
+
+## 122. Required initial planning output
+
+Before writing application code, generate:
+
+1. Complete system architecture.
+2. Apex Core SDK dependency assessment.
+3. Module dependency graph.
+4. PDF rendering library comparison.
+5. PDF manipulation library comparison.
+6. Library licensing assessment.
+7. Android version compatibility matrix.
+8. PDF engine capability registry specification.
+9. PDF reading architecture.
+10. Page coordinate transformation specification.
+11. Merge and split architecture.
+12. Compression strategy.
+13. Image conversion strategy.
+14. OCR language compatibility assessment.
+15. Searchable PDF architecture.
+16. Annotation storage architecture.
+17. Electronic signature architecture.
+18. Digital signature feasibility assessment.
+19. PDF encryption architecture.
+20. Permanent redaction architecture.
+21. PDF output verification strategy.
+22. Document library architecture.
+23. Batch processing state machine.
+24. Temporary-file management strategy.
+25. Document search architecture.
+26. Apex IPC capability contracts.
+27. Android permission matrix.
+28. Optional desktop conversion architecture.
+29. Optional backend architecture.
+30. Database ER diagram.
+31. Navigation graph.
+32. Screen responsibility matrix.
+33. Security threat model.
+34. PDF compatibility test corpus specification.
+35. Performance benchmarking plan.
+36. Implementation roadmap.
+37. Acceptance criteria for every phase.
+
+After completing the architecture, implement Phase 0 and Phase 1.
+
+Run Gradle builds, lint and available automated tests.
+
+Report:
+
+- Files created
+- Files modified
+- SDK modules reused
+- SDK modules missing
+- Libraries selected
+- Library licensing requirements
+- Architectural decisions
+- Build results
+- Test results
+- Working features
+- Unsupported functionality
+- Known security limitations
+- Remaining tasks
+
+Maintain a persistent implementation checklist.
+
+Continue development phase by phase.
+
+Do not attempt to generate the entire application in one uncontrolled operation.
+
+The final application must become a secure, reliable, offline-first professional PDF and document workstation with genuine document-processing engines, advanced organization, reusable workflows and complete integration with the Apex application ecosystem.
